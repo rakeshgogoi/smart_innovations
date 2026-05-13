@@ -60,5 +60,46 @@
     revealEls.forEach(function (el) {
       io.observe(el);
     });
+  } else {
+    revealEls.forEach(function (el) {
+      el.classList.add("is-visible");
+    });
   }
+
+  // Sticky header elevation on scroll
+  let lastY = window.scrollY;
+  let ticking = false;
+  const onScroll = function () {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      const y = window.scrollY;
+      header.classList.toggle("is-scrolled", y > 8);
+      lastY = y;
+      ticking = false;
+    });
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // Close mobile menu on viewport resize past breakpoint
+  const mqDesktop = window.matchMedia("(min-width: 1024px)");
+  const handleMq = function (e) {
+    if (e.matches && mobilePanel?.classList.contains("is-open")) {
+      mobilePanel.classList.remove("is-open");
+      mobileBtn?.setAttribute("aria-expanded", "false");
+      document.body.style.overflow = "";
+    }
+  };
+  if (mqDesktop.addEventListener) mqDesktop.addEventListener("change", handleMq);
+  else if (mqDesktop.addListener) mqDesktop.addListener(handleMq);
+
+  // Close mobile menu when a link inside it is tapped
+  mobilePanel?.querySelectorAll("a").forEach(function (a) {
+    a.addEventListener("click", function () {
+      mobilePanel.classList.remove("is-open");
+      mobileBtn?.setAttribute("aria-expanded", "false");
+      document.body.style.overflow = "";
+    });
+  });
 })();
