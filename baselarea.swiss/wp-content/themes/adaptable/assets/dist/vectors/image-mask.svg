@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="356px" height="235px" viewBox="0 0 356 235" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Mask group</title>
+    <defs>
+        <path d="M20,0 C8.95431,0 0,8.9543 0,20 L0,165 C0,176.046 8.95431,185 20,185 L269.105,185 C278.861,185 287.193,192.039 288.823,201.658 L291.651,218.342 C293.282,227.961 301.614,235 311.37,235 L336,235 C347.046,235 356,226.046 356,215 L356,20 C356,8.9543 347.046,0 336,0 L20,0 Z" id="path-1"></path>
+    </defs>
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Mask-group">
+            <mask id="mask-2" fill="white">
+                <use xlink:href="#path-1"></use>
+            </mask>
+            <g id="Path"></g>
+            <g id="Group" mask="url(#mask-2)" fill="#000000" fill-rule="nonzero">
+                <rect id="Rectangle" x="0" y="0" width="356" height="235"></rect>
+            </g>
+        </g>
+    </g>
+</svg>

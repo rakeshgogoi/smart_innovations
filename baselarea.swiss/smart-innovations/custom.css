@@ -1,0 +1,503 @@
+/* Smart Innovations — brand overrides (logo-updated.png / logo-updated-1.png) */
+:root {
+  --si-primary: #0c848c;
+  --si-primary-dark: #095f66;
+  --si-primary-soft: #e4f5f4;
+  --si-forest: #1c543c;
+  --si-forest-dark: #143d2a;
+  --si-navy: #043454;
+  --si-navy-hover: #0a3d5c;
+  /* Lighter slate-navy for button label text (distinct from logo navy) */
+  --si-navy-mid: #5a7f9c;
+  --si-navy-mid-hover: #4a6d88;
+  --si-navy-soft: #e4edf2;
+  --si-accent: #7ec9b8;
+  --si-accent-dark: #5bb89f;
+  --si-mint: #c9e6ca;
+  --si-mint-dark: #b6d5c5;
+  --si-canvas: #f7faf9;
+}
+
+/* Page canvas + header so transparent PNG logos sit flush (no harsh white box) */
+body.wp-theme-adaptable {
+  --swiper-theme-color: var(--si-navy);
+  --swiper-pagination-color: var(--si-navy);
+  --swiper-pagination-bullet-inactive-color: var(--si-navy);
+  background-color: var(--si-canvas) !important;
+}
+
+.header {
+  background: transparent !important;
+}
+
+.header__container {
+  background-color: var(--si-canvas) !important;
+  padding-top: 0.35rem;
+  padding-bottom: 0.35rem;
+}
+
+.header__row {
+  align-items: center !important;
+}
+
+.header__logo-link {
+  background: transparent;
+}
+
+.header__logo-picture img {
+  vertical-align: middle;
+}
+
+.header__logo-picture {
+  display: block;
+  line-height: 0;
+}
+
+.header__logo {
+  height: auto;
+  max-height: 144px;
+  width: auto;
+  max-width: min(720px, 88vw);
+  object-fit: contain;
+  object-position: left center;
+}
+
+@media (max-width: 520px) {
+  .header__logo {
+    max-height: 122px;
+    max-width: min(396px, 92vw);
+  }
+}
+
+.mobile-menu__brand {
+  padding: 1rem 1.25rem 0.75rem;
+  border-bottom: 1px solid rgba(12, 132, 140, 0.12);
+  background-color: var(--si-canvas);
+}
+
+.mobile-menu__brand-link {
+  display: inline-block;
+  line-height: 0;
+}
+
+.mobile-menu__logo {
+  height: auto;
+  max-height: 216px;
+  width: auto;
+  max-width: 216px;
+  object-fit: contain;
+}
+
+.bottom-footer__logo {
+  display: inline-block;
+  height: 101px;
+  width: auto;
+  margin-right: 0.6rem;
+  margin-bottom: 0.15rem;
+  vertical-align: middle;
+  object-fit: contain;
+}
+
+.si-hide-lang .header__wrap--lang,
+.si-hide-lang .footer__wrap--lang {
+  display: none !important;
+}
+
+.si-hide-search .header__search-link {
+  display: none !important;
+}
+
+/* Swiper + hero strip: theme defaults read as red on bullets / warm bar */
+.home-hero.home-hero__swiper,
+.home-hero.swiper {
+  background-color: var(--si-navy-soft) !important;
+}
+
+/* Hero title: smaller than Adaptable’s ~140px cap */
+.home-hero .home-hero__heading.h1,
+.home-hero__heading.h1,
+.home-hero__heading {
+  font-size: clamp(1.85rem, 0.95rem + 4.2vw, 3.75rem) !important;
+  letter-spacing: -0.05em !important;
+  line-height: 1.02 !important;
+}
+
+@media (min-width: 900px) {
+  .home-hero .home-hero__heading.h1,
+  .home-hero__heading.h1,
+  .home-hero__heading {
+    font-size: clamp(2.35rem, 1.1rem + 3.2vw, 4.5rem) !important;
+  }
+}
+
+@media (min-width: 1380px) {
+  .home-hero .home-hero__heading.h1,
+  .home-hero__heading.h1,
+  .home-hero__heading {
+    font-size: 4.75rem !important;
+  }
+}
+
+/* Theme uses literal `red` on .btn__label::after — force navy for primary / alt-primary */
+body.wp-theme-adaptable .btn--primary .btn__label:after,
+body.wp-theme-adaptable .btn--primary .form-component .submitButtonWrapper button:after,
+body.wp-theme-adaptable .btn--alt--primary .btn__label:after,
+body.wp-theme-adaptable .gform_button--primary .btn__label:after,
+body.wp-theme-adaptable .gform_button--primary .form-component .submitButtonWrapper button:after {
+  background-color: var(--si-navy) !important;
+}
+
+body.wp-theme-adaptable .btn--no-icon:hover.btn--primary .btn__label:after,
+body.wp-theme-adaptable .btn--no-icon:hover.btn--primary .form-component .submitButtonWrapper button:after,
+body.wp-theme-adaptable .btn--alt--no-icon:hover.btn--primary .btn__label:after,
+body.wp-theme-adaptable .gform_button--no-icon:hover.btn--primary .btn__label:after {
+  background-color: var(--si-navy-hover) !important;
+}
+
+body.wp-theme-adaptable .btn--monotone .btn__label:after,
+body.wp-theme-adaptable .btn--monotone .form-component .submitButtonWrapper button:after {
+  background-color: #151515 !important;
+}
+
+body.wp-theme-adaptable .btn--no-icon:hover.btn--monotone .btn__label:after,
+body.wp-theme-adaptable .btn--no-icon:hover.btn--monotone .form-component .submitButtonWrapper button:after {
+  background-color: var(--si-navy) !important;
+}
+
+body.wp-theme-adaptable .btn--off-white-alt .btn__label:after,
+body.wp-theme-adaptable .btn--off-white-alt .form-component .submitButtonWrapper button:after {
+  background-color: var(--si-navy) !important;
+}
+
+/* Button label text: theme still sets red on some labels — use lighter navy */
+body.wp-theme-adaptable .btn:not(.btn--primary) .btn__label,
+body.wp-theme-adaptable .btn:not(.btn--primary) .btn__label--monotone,
+body.wp-theme-adaptable .btn:not(.btn--primary) .btn__label--off-white-alt,
+body.wp-theme-adaptable .btn:not(.btn--primary) .btn__label--off-white {
+  color: var(--si-navy-mid) !important;
+}
+
+body.wp-theme-adaptable .btn:not(.btn--primary):hover .btn__label,
+body.wp-theme-adaptable .btn:not(.btn--primary):hover .btn__label--monotone,
+body.wp-theme-adaptable .btn:not(.btn--primary):focus-visible .btn__label,
+body.wp-theme-adaptable .btn:not(.btn--primary):focus-visible .btn__label--monotone {
+  color: var(--si-navy-mid-hover) !important;
+}
+
+/* Primary actions & key UI (navy from logo) */
+.btn--primary,
+.btn--primary .btn__label--primary,
+.btn--primary .btn__label {
+  background-color: var(--si-navy) !important;
+  border-color: var(--si-navy) !important;
+  color: #fff !important;
+}
+
+.btn--primary:hover,
+.btn--primary:focus-visible {
+  background-color: var(--si-navy-hover) !important;
+  border-color: var(--si-navy-hover) !important;
+}
+
+.btn--primary:hover .btn__label,
+.btn--primary:hover .btn__label--primary,
+.btn--primary:focus-visible .btn__label,
+.btn--primary:focus-visible .btn__label--primary {
+  color: #fff !important;
+}
+
+.btn--monotone,
+.btn--monotone .btn__label--monotone {
+  border-color: rgba(4, 52, 84, 0.45) !important;
+  color: var(--si-navy-mid) !important;
+}
+
+/* Contact us — logo navy fill, white label (header + mobile drawer) */
+.header .header__button.btn--monotone,
+.header .btn--monotone.header__button {
+  background-color: var(--si-navy) !important;
+  border-color: var(--si-navy-hover) !important;
+}
+
+.header .header__button.btn--monotone .btn__label--monotone,
+.header .header__button.btn--monotone .btn__label,
+.header .btn--monotone.header__button .btn__label--monotone,
+.header .btn--monotone.header__button .btn__label {
+  color: #fff !important;
+}
+
+.header .header__button.btn--monotone:hover,
+.header .header__button.btn--monotone:focus-visible,
+.header .btn--monotone.header__button:hover,
+.header .btn--monotone.header__button:focus-visible {
+  background-color: var(--si-navy-hover) !important;
+  border-color: var(--si-navy-hover) !important;
+}
+
+.header .header__button.btn--monotone:hover .btn__label--monotone,
+.header .header__button.btn--monotone:hover .btn__label,
+.header .btn--monotone.header__button:hover .btn__label--monotone,
+.header .btn--monotone.header__button:hover .btn__label {
+  color: #fff !important;
+}
+
+body.wp-theme-adaptable .header .btn--monotone.header__button .btn__label:after,
+body.wp-theme-adaptable .header .header__button.btn--monotone .btn__label:after {
+  background-color: var(--si-navy) !important;
+}
+
+body.wp-theme-adaptable .header .btn--no-icon:hover.btn--monotone.header__button .btn__label:after,
+body.wp-theme-adaptable .header .btn--no-icon:hover.btn--monotone .header__button .btn__label:after {
+  background-color: var(--si-navy-hover) !important;
+}
+
+.mobile-menu__footer .btn--monotone {
+  background-color: var(--si-navy) !important;
+  border-color: var(--si-navy-hover) !important;
+}
+
+.mobile-menu__footer .btn--monotone .btn__label--monotone,
+.mobile-menu__footer .btn--monotone .btn__label {
+  color: #fff !important;
+}
+
+.mobile-menu__footer .btn--monotone:hover,
+.mobile-menu__footer .btn--monotone:focus-visible {
+  background-color: var(--si-navy-hover) !important;
+  border-color: var(--si-navy-hover) !important;
+}
+
+.mobile-menu__footer .btn--monotone:hover .btn__label--monotone,
+.mobile-menu__footer .btn--monotone:hover .btn__label,
+.mobile-menu__footer .btn--monotone:focus-visible .btn__label--monotone,
+.mobile-menu__footer .btn--monotone:focus-visible .btn__label {
+  color: #fff !important;
+}
+
+body.wp-theme-adaptable .mobile-menu__footer .btn--monotone .btn__label:after {
+  background-color: var(--si-navy) !important;
+}
+
+body.wp-theme-adaptable .mobile-menu__footer .btn--no-icon:hover.btn--monotone .btn__label:after {
+  background-color: var(--si-navy-hover) !important;
+}
+
+/* Adaptable sets the CTA text column on `.cta__outer` to red — match brand navy */
+.cta.cta--background-primary .cta__outer,
+.cta--background-primary .cta__outer {
+  background-color: var(--si-navy) !important;
+}
+
+.cta.cta--background-primary,
+.cta--background-primary {
+  background-color: var(--si-navy) !important;
+}
+
+.cta.cta--background-primary .cta__heading,
+.cta.cta--background-primary .cta__content,
+.cta.cta--background-primary .cta__content a {
+  color: #fff !important;
+}
+
+.cta.cta--background-primary .inline-icon {
+  color: var(--si-accent) !important;
+}
+
+.cta.cta--background-primary .inline-icon.is-black {
+  color: #ffffff !important;
+}
+
+/* Hero squiggle & decorative stroke */
+.inline-icon.icon-squiggly-arrow.is-primary,
+.home-hero .inline-icon.is-primary {
+  color: var(--si-accent) !important;
+}
+
+.home-hero__outline-svg {
+  color: var(--si-accent);
+}
+
+.home-hero__outline-svg path {
+  stroke: currentColor !important;
+}
+
+/* Card / event / news accents — icons use currentColor from parent */
+.page-card__wrap--icon .page-card__icon,
+.page-card__wrap--icon .page-card__svg {
+  color: #ffffff;
+}
+
+.page-card__wrap--icon .page-card__svg path {
+  fill: currentColor !important;
+}
+
+.event-card--white .event-card__svg,
+.event-card--white .event-card__svg--location {
+  color: var(--si-navy);
+}
+
+.event-card--white .event-card__svg path,
+.event-card--white .event-card__svg--location path {
+  fill: currentColor !important;
+}
+
+.event-card__date--border,
+.event-card__date.event-card__date--border {
+  border-color: rgba(4, 52, 84, 0.35) !important;
+  color: var(--si-navy) !important;
+}
+
+.featured-news .btn--off-white-alt,
+.featured-news .btn--off-white-alt .btn__label--off-white-alt {
+  border-color: var(--si-navy) !important;
+  color: var(--si-navy-mid) !important;
+  background-color: transparent !important;
+}
+
+.featured-news .btn--off-white-alt:hover,
+.featured-news .btn--off-white-alt:focus-visible,
+.featured-news .btn--off-white-alt:hover .btn__label--off-white-alt {
+  background-color: rgba(4, 52, 84, 0.06) !important;
+  border-color: var(--si-navy-hover) !important;
+  color: var(--si-navy-mid-hover) !important;
+}
+
+/* Any remaining Basel inline reds in SVGs */
+body.wp-theme-adaptable svg path[fill="#FF0000"],
+body.wp-theme-adaptable svg path[fill="#ff0000"] {
+  fill: var(--si-navy) !important;
+}
+
+.news-card__label--category,
+.featured-events__heading {
+  color: var(--si-navy) !important;
+}
+
+.btn--monotone:hover,
+.btn--monotone:hover .btn__label--monotone,
+.btn--monotone:hover .btn__label {
+  border-color: var(--si-navy) !important;
+  color: var(--si-navy-mid-hover) !important;
+}
+
+.top-footer__form .btn--primary,
+.top-footer__form .btn--primary .btn__label,
+.top-footer__form .btn--primary .btn__label--primary {
+  background-color: var(--si-primary) !important;
+  border-color: var(--si-primary-dark) !important;
+  color: #fff !important;
+}
+
+.top-footer__form .btn--primary:hover,
+.top-footer__form .btn--primary:hover .btn__label,
+.top-footer__form .btn--primary:hover .btn__label--primary {
+  background-color: var(--si-primary-dark) !important;
+  border-color: var(--si-primary-dark) !important;
+  color: #fff !important;
+}
+
+body.wp-theme-adaptable .top-footer__form .btn--primary .btn__label:after {
+  background-color: var(--si-primary) !important;
+}
+
+body.wp-theme-adaptable .top-footer__form .btn--no-icon:hover.btn--primary .btn__label:after {
+  background-color: var(--si-primary-dark) !important;
+}
+
+.top-footer__form .btn--primary .btn__svg path {
+  fill: currentColor !important;
+}
+
+.featured-news {
+  background-color: var(--si-navy-soft) !important;
+}
+
+/* Theme default: .btn__label:after { background-color: red } — set sensible default */
+body.wp-theme-adaptable .btn__label:after,
+body.wp-theme-adaptable .form-component .submitButtonWrapper button:after,
+body.wp-theme-adaptable .gform_button__label:after {
+  background-color: var(--si-navy) !important;
+}
+
+body.wp-theme-adaptable .btn--monotone .btn__label:after,
+body.wp-theme-adaptable .btn--monotone .form-component .submitButtonWrapper button:after {
+  background-color: #151515 !important;
+}
+
+/* Circular arrow tiles on primary buttons — theme uses literal `red` */
+body.wp-theme-adaptable .btn.btn--primary .btn__icon,
+body.wp-theme-adaptable .btn.btn--alt--primary .btn__icon,
+body.wp-theme-adaptable .gform_button--primary .gform_button__icon {
+  background-color: var(--si-navy-mid) !important;
+  color: #fff !important;
+}
+
+body.wp-theme-adaptable .btn.btn--primary:hover .btn__icon,
+body.wp-theme-adaptable .btn.btn--primary:focus-visible .btn__icon,
+body.wp-theme-adaptable .btn.btn--alt--primary:hover .btn__icon,
+body.wp-theme-adaptable .btn.btn--alt--primary:focus-visible .btn__icon {
+  background-color: var(--si-accent-dark) !important;
+  color: #fff !important;
+}
+
+body.wp-theme-adaptable .top-footer__form .btn--primary .btn__icon,
+body.wp-theme-adaptable .top-footer__form .gform_button--primary .gform_button__icon {
+  background-color: rgba(255, 255, 255, 0.22) !important;
+  color: #fff !important;
+}
+
+body.wp-theme-adaptable .btn--monotone-alt .btn__icon,
+body.wp-theme-adaptable .gform_button--monotone-alt .gform_button__icon {
+  color: var(--si-navy) !important;
+}
+
+/* Desktop nav — current item, dropdown chevron, submenu “see all” icon */
+body.wp-theme-adaptable .header__item--current > .header__link,
+body.wp-theme-adaptable .header__item--current > .header__sub-menu-link {
+  color: var(--si-navy) !important;
+}
+
+body.wp-theme-adaptable .header__item--parent:hover > .header__arrow-wrap .header__arrow {
+  color: var(--si-navy) !important;
+}
+
+body.wp-theme-adaptable .header__sub-menu .header__wrap svg {
+  color: var(--si-navy) !important;
+}
+
+body.wp-theme-adaptable .header__menu > .header__item > .header__link:hover,
+body.wp-theme-adaptable .header__menu > .header__item > .header__link:focus-visible {
+  color: var(--si-navy) !important;
+}
+
+body.wp-theme-adaptable .header__sub-menu-link:hover,
+body.wp-theme-adaptable .header__sub-menu-link:focus-visible {
+  color: var(--si-navy) !important;
+}
+
+/* Mobile drawer — active row + decorative SVG */
+body.wp-theme-adaptable .mobile-menu__item--active .mobile-menu__link,
+body.wp-theme-adaptable .mobile-menu__sub-menu-item--active .mobile-menu__link,
+body.wp-theme-adaptable .mobile-menu__item--active .mobile-menu__arrow,
+body.wp-theme-adaptable .mobile-menu__sub-menu-item--active .mobile-menu__arrow {
+  color: var(--si-navy) !important;
+}
+
+body.wp-theme-adaptable .mobile-menu__wrap svg {
+  color: var(--si-navy) !important;
+}
+
+@media (hover: hover) {
+  body.wp-theme-adaptable .mobile-menu__link:hover,
+  body.wp-theme-adaptable .mobile-menu__sub-menu-link:hover {
+    color: var(--si-navy) !important;
+  }
+}
+
+/* Swiper bullets still pick up theme `red` in some blocks */
+body.wp-theme-adaptable .swiper-pagination-bullet-active,
+body.wp-theme-adaptable .block .swiper-pagination-bullet-active,
+body.wp-theme-adaptable .swiper .swiper-pagination-bullet-active {
+  background-color: var(--si-navy) !important;
+  border-color: var(--si-navy) !important;
+}
